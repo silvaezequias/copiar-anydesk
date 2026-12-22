@@ -158,8 +158,8 @@
         zIndex: 2147483647,
         padding: '10px 18px',
         borderRadius: '8px',
-        font: '500 14px/1.4 system-ui, Segoe UI, sans-serif',
-        color: '#fff',
+        border: '2px solid #000',
+        font: '600 14px/1.4 system-ui, Segoe UI, sans-serif',
         boxShadow: '0 4px 16px rgba(0,0,0,.3)',
         pointerEvents: 'none',
         transition: 'opacity .2s',
@@ -169,7 +169,9 @@
       document.documentElement.appendChild(toastEl);
     }
     toastEl.textContent = text;
-    toastEl.style.background = kind === 'ok' ? '#1f8f4e' : kind === 'error' ? '#c0392b' : '#333';
+    // só preto e branco: erro inverte as cores
+    toastEl.style.background = kind === 'error' ? '#fff' : '#000';
+    toastEl.style.color = kind === 'error' ? '#000' : '#fff';
     toastEl.style.opacity = '1';
     clearTimeout(toastTimer);
     if (kind !== 'info') toastTimer = setTimeout(() => (toastEl.style.opacity = '0'), 3500);
@@ -189,26 +191,26 @@
   .cad-scan{position:fixed;z-index:2147483646;pointer-events:none;overflow:hidden;
     transition:opacity .35s ease;contain:strict}
   .cad-scan.cad-out{opacity:0}
-  .cad-tint{position:absolute;inset:0;background:rgba(6,30,20,.28);
-    background-image:radial-gradient(rgba(37,211,102,.28) 1px,transparent 1.2px);
+  .cad-tint{position:absolute;inset:0;background:rgba(0,0,0,.35);
+    background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.2px);
     background-size:14px 14px;animation:cad-fade .3s ease}
-  .cad-beam{position:absolute;left:0;right:0;top:0;height:2px;background:#25d366;
-    box-shadow:0 0 8px 2px rgba(37,211,102,.9),0 0 24px 6px rgba(37,211,102,.45);
+  .cad-beam{position:absolute;left:0;right:0;top:0;height:2px;background:#fff;
+    box-shadow:0 0 8px 2px rgba(255,255,255,.9),0 0 24px 6px rgba(255,255,255,.45);
     animation:cad-sweep 1.5s cubic-bezier(.45,.05,.55,.95) infinite}
   .cad-beam::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:70px;
-    background:linear-gradient(to top,rgba(37,211,102,.38),rgba(37,211,102,0))}
-  .cad-c{position:absolute;width:18px;height:18px;border:0 solid #25d366;filter:drop-shadow(0 0 3px rgba(37,211,102,.8))}
+    background:linear-gradient(to top,rgba(255,255,255,.38),rgba(255,255,255,0))}
+  .cad-c{position:absolute;width:18px;height:18px;border:0 solid #fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.8))}
   .cad-c.tl{left:8px;top:8px;border-top-width:3px;border-left-width:3px;border-top-left-radius:6px}
   .cad-c.tr{right:8px;top:8px;border-top-width:3px;border-right-width:3px;border-top-right-radius:6px}
   .cad-c.bl{left:8px;bottom:8px;border-bottom-width:3px;border-left-width:3px;border-bottom-left-radius:6px}
   .cad-c.br{right:8px;bottom:8px;border-bottom-width:3px;border-right-width:3px;border-bottom-right-radius:6px}
   .cad-label{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:4px 10px;border-radius:999px;
-    background:rgba(0,0,0,.6);color:#d9fdd3;font:600 12px/1.3 system-ui,Segoe UI,sans-serif;letter-spacing:.04em;white-space:nowrap}
+    background:#000;color:#fff;font:600 12px/1.3 system-ui,Segoe UI,sans-serif;letter-spacing:.04em;white-space:nowrap}
   .cad-label::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:cad-dots 1.2s steps(4) infinite}
-  .cad-hit{position:absolute;border:2px solid #25d366;border-radius:6px;background:rgba(37,211,102,.18);
-    box-shadow:0 0 0 9999px rgba(0,0,0,.35),0 0 16px rgba(37,211,102,.9);animation:cad-pop .4s cubic-bezier(.2,1.4,.4,1) both}
+  .cad-hit{position:absolute;border:2px solid #fff;border-radius:6px;background:rgba(255,255,255,.18);
+    box-shadow:0 0 0 9999px rgba(0,0,0,.35),0 0 16px rgba(255,255,255,.9);animation:cad-pop .4s cubic-bezier(.2,1.4,.4,1) both}
   .cad-scan.cad-done .cad-beam,.cad-scan.cad-done .cad-tint,.cad-scan.cad-done .cad-label{opacity:0;transition:opacity .2s}
-  .cad-scan.cad-fail .cad-beam{background:#e74c3c;box-shadow:0 0 12px 3px rgba(231,76,60,.8);animation:none;top:50%}
+  .cad-scan.cad-fail .cad-beam{background:#000;box-shadow:0 0 0 2px #fff;animation:none;top:50%}
   @keyframes cad-sweep{0%{top:-2px;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
   @keyframes cad-fade{from{opacity:0}to{opacity:1}}
   @keyframes cad-pop{from{transform:scale(1.25);opacity:0}to{transform:scale(1);opacity:1}}

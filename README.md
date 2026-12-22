@@ -22,7 +22,7 @@ Clique com o botão direito na mensagem (ou na setinha dela) e escolha **Copiar 
 
 - Se a mensagem tiver vários números, selecione o ID antes.
 - Se a foto aparecer borrada no chat (ainda não baixada), abra a foto e use o menu nela.
-- Confira o número no aviso verde: em fotos tiradas da tela com o celular o OCR pode trocar algum dígito.
+- Confira o número no aviso preto: em fotos tiradas da tela com o celular o OCR pode trocar algum dígito.
 
 ## Estrutura
 | Arquivo | Função |
